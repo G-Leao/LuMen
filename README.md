@@ -1,189 +1,46 @@
-# ◉ LUMEN LAB
-### Interactive Web Animation Laboratory
+# LUMEN — laboratório de animações web
 
-<p align="center">
-  <strong>EXPLORE. EXPERIMENT. CREATE.</strong>
-  <br/>
-  Um laboratório criativo para explorar os limites das animações web.
-</p>
+30 animações reais (WebGL2/GLSL, Canvas 2D, física, 3D, CSS) com controles ao vivo, código-fonte copiável, favoritos, busca/filtros e playground GLSL + JavaScript. Zero dependências.
 
-<p align="center">
-  <a href="https://lumen-lab.vercel.app/">LIVE DEMO</a> ·
-  <a href="#-sobre-o-projeto">SOBRE</a> ·
-  <a href="#-experiências">EXPERIÊNCIAS</a> ·
-  <a href="#-playground">PLAYGROUND</a>
-</p>
+## Usar
+- Abra `dist/lumen.html` (arquivo único, funciona offline), ou `index.html` na raiz.
+- `node tools/build.js` regenera `dist/`. `node tools/test.js` roda o teste no Chromium (Playwright).
 
----
-
-## ◉ 01 — Sobre o projeto
-
-**LUMEN LAB** é um laboratório interativo dedicado à exploração de animações, efeitos visuais e experiências gráficas diretamente no navegador.
-
-A proposta é transformar conceitos de desenvolvimento visual em experiências práticas: em vez de apenas observar uma animação, você pode interagir com ela, modificar seus parâmetros, investigar sua implementação e experimentar novas possibilidades.
-
-De simulações físicas a shaders executados pela GPU, cada experiência foi construída para demonstrar diferentes técnicas de programação gráfica e animação web.
-
-> Não é apenas sobre ver o que a tecnologia pode fazer. É sobre entender, experimentar e construir.
-
-## ◉ 02 — Experiências
-
-O laboratório reúne 15 experiências interativas, organizadas em diferentes categorias.
-
-| Categoria | Experiências |
-|:--|:--|
-| `GENERATIVE` | Campo de Fluxo, Atratores Estranhos, Cerejeira Procedural |
-| `PARTICLES` | Murmuração, Tecido Verlet, Tipografia de Partículas |
-| `SHADERS` | Nebulosa Fluida, Fractal de Julia, Metabolhas Raymarched, Reação-Difusão |
-| `3D` | Galáxia na GPU, Nó Toroidal Iridescente |
-| `INTERFACE` | Cartão Holográfico, Cena Guiada por Scroll, Tipografia Cinética |
-
-### O que você pode explorar?
-
-- Simulações de partículas e comportamento coletivo.
-- Sistemas generativos e padrões matemáticos.
-- Shaders fragmentados com GLSL.
-- Renderização 3D diretamente com WebGL2.
-- Animações tipográficas e transformações 3D.
-- Efeitos visuais responsivos à interação do usuário.
-- Simulações físicas utilizando sistemas de partículas.
-
-## ◉ 03 — Recursos interativos
-
-**01. Interactive Catalog**
-
-Explore as experiências em um catálogo com busca, filtros por categoria, dificuldade e desempenho.
-
-**02. Live Controls**
-
-Modifique parâmetros como velocidade, intensidade, cores e outros atributos em tempo real, observando imediatamente o resultado.
-
-**03. Source Code Explorer**
-
-Investigue a implementação de cada experiência, visualize o código-fonte e copie os exemplos para seus próprios projetos.
-
-**04. Favorites System**
-
-Salve suas experiências favoritas e mantenha sua seleção disponível entre sessões.
-
-**05. Standalone Export**
-
-Exporte experiências como arquivos HTML independentes, permitindo executar animações individualmente.
-
-**06. Keyboard Shortcuts**
-
-Navegue pelo laboratório utilizando atalhos de teclado.
-
-| Atalho | Ação |
-|:--|:--|
-| `/` | Abrir a busca |
-| `Space` | Pausar ou continuar |
-| `←` / `→` | Navegar entre experiências |
-| `F` | Adicionar aos favoritos |
-
-## ◉ 04 — Playground
-
-O Playground é o espaço para experimentar, modificar e desenvolver suas próprias animações.
-
-Ele oferece dois ambientes de criação:
-
-### GLSL Shader Editor
-
-Escreva shaders GLSL e visualize os resultados diretamente na GPU.
-
-- Editor de shaders.
-- Compilação em tempo real.
-- Visualização instantânea.
-- Parâmetros configuráveis.
-- Exemplos prontos para experimentação.
-
-### JavaScript Animation Editor
-
-Desenvolva animações utilizando JavaScript e o motor gráfico compartilhado do LUMEN.
-
-- Editor de código com destaque de sintaxe.
-- Execução instantânea.
-- Configuração de parâmetros via JSON.
-- Carregamento de exemplos do catálogo.
-- Exportação de HTML independente.
-
-**O objetivo:** transformar o aprendizado de animações web em uma experiência prática.
-
-## ◉ 05 — Tecnologias
-
-O projeto utiliza tecnologias nativas da plataforma web, sem depender de frameworks gráficos externos.
-
-| Tecnologia | Aplicação |
-|:--|:--|
-| HTML5 | Estrutura e organização |
-| CSS3 | Interface, responsividade e animações |
-| JavaScript | Lógica, interações e motor de animação |
-| Canvas API | Renderização gráfica 2D |
-| WebGL2 | Renderização acelerada por GPU |
-| GLSL ES 3.00 | Programação de shaders |
-| LocalStorage | Persistência de preferências e favoritos |
-| requestAnimationFrame | Ciclos de animação |
-
-### Architecture
-
-O laboratório possui um motor central compartilhado, responsável por fornecer recursos matemáticos, renderização, gerenciamento de cenas, interação com o ponteiro e ciclo de vida das animações.
-
-Essa arquitetura permite que diferentes experiências utilizem a mesma infraestrutura sem precisar reconstruir toda a lógica de renderização.
-
-## ◉ 06 — Performance & Accessibility
-
-Alguns cuidados presentes no projeto:
-
-- Ajuste de resolução e densidade de pixels.
-- Gerenciamento do ciclo de vida das animações.
-- Monitoramento de FPS.
-- Diferentes níveis de exigência gráfica.
-- Layout responsivo para diferentes dispositivos.
-- Suporte à preferência de movimento reduzido.
-- Navegação por teclado e indicadores de foco.
-
-O desempenho pode variar conforme o navegador, dispositivo e capacidade da GPU.
-
-## ◉ 07 — Executando localmente
-
-O LUMEN LAB pode ser executado diretamente no navegador.
-
-**1. Clone o repositório**
-
-```bash
-git clone https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
+## Estrutura
+```
+js/core.js        stage (loop, DPR, ponteiro, pausa fora da tela, destroy), helpers WebGL, ruído, matrizes
+js/registry.js    registro e categorias
+js/anim/*.js      uma definição por animação: metadados + params + run(stage, P, CORE)
+js/util.js        realce de sintaxe, exportação standalone, controles, editor
+js/playground.js  editor GLSL (compila ao vivo, sliders via // @range) e JS
+js/app.js         roteador por hash, catálogo, páginas, favoritos
 ```
 
-**2. Entre na pasta**
+## Adicionar uma animação
+```js
+LAB.register({
+  id: 'minha-anim', title: 'Nome', category: 'shaders', difficulty: 3, perf: 'moderado',
+  tech: ['WebGL2'], tags: ['…'], summary: '…', how: ['…'],
+  stage: { type: 'webgl' },            // '2d' | 'webgl' | 'dom'
+  poster: { frames: 2, dt: 1 / 30 },   // quadros usados na miniatura
+  params: [{ key: 'speed', label: 'Velocidade', type: 'range', min: 0, max: 3, step: 0.1, value: 1 }],
+  run: function run(stage, P, CORE) { /* tudo que a animação usa vive aqui dentro */ },
+});
+```
+O código exibido na página é o `run` que está executando, e o export HTML standalone embute o núcleo + `run`.
 
-```bash
-cd SEU-REPOSITORIO
+## Estrutura de arquivos (v2)
+
+```
+index.html          só a marcação (nav, <main>, footer) + <script> na ordem certa
+css/app.css         toda a estilização (tokens, layout, cartões, detalhe, playground)
+js/core.js          runtime: stage, DPR, loop, ponteiro, helpers WebGL
+js/registry.js      registro LAB e categorias
+js/anim/*.js        as 30 animações (canvas, shaders, three-d, ui + versões *2.js)
+js/util.js, playground.js, app.js
+tools/build.js      gera dist/lumen.html (arquivo único) e fragmentos para publicar
+tools/test.js       teste Playwright de todas as animações
 ```
 
-**3. Execute o projeto**
-
-Abra o `index.html` no navegador ou utilize a extensão Live Server do VS Code.
-
-Não é necessário instalar frameworks ou dependências de terceiros para executar o projeto.
-
-## ◉ 08 — Project Philosophy
-
-O LUMEN LAB nasceu da ideia de explorar o desenvolvimento web além das interfaces convencionais.
-
-Cada experiência representa uma oportunidade de estudar conceitos como matemática aplicada, geometria, física, computação gráfica, manipulação do DOM e programação de GPU.
-
-A intenção não é apenas apresentar resultados visuais, mas disponibilizar um ambiente onde curiosidade e experimentação fazem parte do desenvolvimento.
-
----
-
-<p align="center">
-  <strong>LUMEN LAB</strong>
-  <br/>
-  <sub>A space where code becomes motion.</sub>
-  <br/><br/>
-  <a href="https://lumen-lab.vercel.app/">EXPLORE THE LAB ↗</a>
-</p>
-
-<p align="center">
-  <sub>Designed & Developed by Gustavo Leão</sub>
-</p>
+Dica: ao criar CSS dentro de uma animação de DOM, prefixe as classes (`ldr-`, `spl-`…).
+Classes curtas como `.cl` colidem com o realce de sintaxe da aba de código.
