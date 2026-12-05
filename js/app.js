@@ -286,7 +286,8 @@
           h('p', { class: 'lede' }, 'Shaders, física, partículas e 3D renderizados ao vivo no navegador. Mexa em cada parâmetro, leia o código real e leve para o seu projeto.'),
           h('div', { class: 'cta' },
             h('button', { class: 'btn primary', type: 'button', onclick: () => document.getElementById('catalog').scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' }) }, 'Explorar o catálogo', h('span', { html: icon('arrowR', 16) })),
-            h('a', { class: 'btn ghost', href: '#playground' }, h('span', { html: icon('flask', 16) }), 'Abrir o playground')),
+            h('a', { class: 'btn ghost', href: '#playground' }, h('span', { html: icon('flask', 16) }), 'Abrir o playground'),
+            h('a', { class: 'btn ghost', href: '#studio' }, h('span', { html: icon('shuffle', 16) }), 'Criar a minha animação')),
           h('dl', { class: 'stats' },
             h('div', {}, h('dt', {}, String(A.length)), h('dd', {}, 'animações ao vivo')),
             h('div', {}, h('dt', {}, String(Object.keys(LAB.categories).length)), h('dd', {}, 'categorias')),
@@ -587,12 +588,14 @@
     try { raw = decodeURIComponent((location.hash || '').replace(/^#/, '')); } catch (_) { raw = ''; }
     if (raw.startsWith('anim-')) return { name: 'anim', id: raw.slice(5) };
     if (raw === 'playground') return { name: 'playground' };
+    if (raw === 'studio') return { name: 'studio' };
     if (raw === 'favorites') return { name: 'favorites' };
     return { name: 'home' };
   }
   function buildView(r) {
     if (r.name === 'anim') return detailView(r.id);
     if (r.name === 'playground') { const id = LAB.pgLoad; LAB.pgLoad = null; return PG.view({ load: id }); }
+    if (r.name === 'studio') return STUDIO.view();
     if (r.name === 'favorites') return homeView({ favOnly: true });
     return homeView();
   }

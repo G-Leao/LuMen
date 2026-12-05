@@ -24,7 +24,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
   /* WebGL por software não aguenta 170 mil pontos: reduz só no teste */
   await page.evaluate(() => { LAB.get('gpu-galaxy').params.find((p) => p.key === 'count').value = 20000; });
   /* --- catálogo: rola a página para disparar as miniaturas e espera --- */
-  for (let y = 0; y < 9500; y += 500) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(250); }
+  for (let y = 0; y < 12500; y += 500) { await page.evaluate((v) => window.scrollTo(0, v), y); await page.waitForTimeout(250); }
   await page.waitForFunction(() => document.querySelectorAll('.thumb.loading').length === 0, null, { timeout: 280000 }).catch(() => console.log('!! miniaturas ainda carregando'));
   await page.evaluate(() => window.scrollTo(0, 0));
   const thumbs = await page.evaluate(() => [...document.querySelectorAll('.card')].map((c) => ({ t: c.querySelector('h3').textContent, cls: c.querySelector('.thumb').className, err: c.querySelector('.thumb').dataset.err || '' })));

@@ -1,6 +1,6 @@
 # LUMEN — laboratório de animações web
 
-30 animações reais (WebGL2/GLSL, Canvas 2D, física, 3D, CSS) com controles ao vivo, código-fonte copiável, favoritos, busca/filtros e playground GLSL + JavaScript. Zero dependências.
+36 animações reais (WebGL2/GLSL, Canvas 2D, física, 3D, CSS) com controles ao vivo, código-fonte copiável, favoritos, busca/filtros e playground GLSL + JavaScript. Zero dependências.
 
 ## Usar
 - Abra `dist/lumen.html` (arquivo único, funciona offline), ou `index.html` na raiz.
@@ -44,3 +44,12 @@ tools/test.js       teste Playwright de todas as animações
 
 Dica: ao criar CSS dentro de uma animação de DOM, prefixe as classes (`ldr-`, `spl-`…).
 Classes curtas como `.cl` colidem com o realce de sintaxe da aba de código.
+
+## v3: Estúdio e mais animações
+
+- `#studio` (js/studio.js): a pessoa escolhe formas (15, incluindo letra/emoji), movimento (9), cores, fundo e
+  interação com o mouse. O motor é uma função `run(stage, P, CORE)` autocontida, então o código exibido e o
+  HTML standalone exportado são exatamente o que roda. Modelos prontos, botão "surpreenda-me" e coleção salva
+  no navegador (até 12 criações, com miniatura).
+- Novas animações: sand-fall, game-of-life, double-pendulum, fibonacci-sphere, magnetic-grid (canvas3.js) e
+  voronoi-glow (shaders3.js).
