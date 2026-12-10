@@ -1,0 +1,26 @@
+{
+  "name": "lumen-lab",
+  "version": "3.0.0",
+  "description": "Laboratório de animações web avançadas: 36 demos ao vivo, Estúdio de criação e playground. Zero dependências.",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "python3 -m http.server 8080",
+    "build": "node tools/build.js",
+    "docs": "node tools/docs.js",
+    "test": "node tools/test.js",
+    "shots": "node tools/shots.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.45.0"
+  },
+  "keywords": [
+    "animation",
+    "webgl",
+    "glsl",
+    "canvas",
+    "creative-coding",
+    "shaders",
+    "particles"
+  ]
+}

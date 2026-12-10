@@ -1,0 +1,688 @@
+[
+  {
+    "id": "flow-field",
+    "title": "Campo de Fluxo",
+    "category": "generativo",
+    "categoryLabel": "Generativo & Procedural",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "moderado",
+    "tech": [
+      "Canvas 2D",
+      "Ruído de Perlin",
+      "Partículas"
+    ],
+    "summary": "Milhares de partículas seguem um campo vetorial de ruído de Perlin 3D e desenham trilhas luminosas. O ponteiro cria um vórtice que dobra o fluxo.",
+    "params": 7,
+    "stage": "2d",
+    "file": "js/anim/canvas.js"
+  },
+  {
+    "id": "boids",
+    "title": "Murmuração",
+    "category": "particulas",
+    "categoryLabel": "Partículas & Física",
+    "difficulty": 4,
+    "level": "Avançado",
+    "perf": "moderado",
+    "tech": [
+      "Canvas 2D",
+      "Boids",
+      "Spatial hashing"
+    ],
+    "summary": "Um bando de centenas de agentes com três regras simples — separar, alinhar, aproximar — gera o balé coletivo dos estorninhos. Quanto mais denso o grupo, mais quente a cor.",
+    "params": 11,
+    "stage": "2d",
+    "file": "js/anim/canvas.js"
+  },
+  {
+    "id": "verlet-cloth",
+    "title": "Tecido Verlet",
+    "category": "particulas",
+    "categoryLabel": "Partículas & Física",
+    "difficulty": 4,
+    "level": "Avançado",
+    "perf": "moderado",
+    "tech": [
+      "Canvas 2D",
+      "Integração de Verlet",
+      "Restrições"
+    ],
+    "summary": "Um tecido simulado ponto a ponto: arraste-o, rasgue-o com o ponteiro e veja o vento de ruído de Perlin ondulá-lo. Sem biblioteca de física — só posições, restrições e iterações.",
+    "params": 10,
+    "stage": "2d",
+    "file": "js/anim/canvas.js"
+  },
+  {
+    "id": "particle-text",
+    "title": "Tipografia de Partículas",
+    "category": "particulas",
+    "categoryLabel": "Partículas & Física",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "moderado",
+    "tech": [
+      "Canvas 2D",
+      "Pixel sampling",
+      "Molas"
+    ],
+    "summary": "O texto é desenhado fora da tela, amostrado pixel a pixel e transformado em milhares de partículas presas por molas ao seu lugar. Edite o texto e as partículas se reorganizam em tempo real.",
+    "params": 10,
+    "stage": "2d",
+    "file": "js/anim/canvas.js"
+  },
+  {
+    "id": "strange-attractors",
+    "title": "Atratores Estranhos",
+    "category": "generativo",
+    "categoryLabel": "Generativo & Procedural",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "moderado",
+    "tech": [
+      "Canvas 2D",
+      "Runge-Kutta 4",
+      "Projeção 3D"
+    ],
+    "summary": "Milhares de trajetórias de sistemas caóticos reais — Lorenz, Aizawa, Thomas e Halvorsen — integradas com Runge-Kutta e projetadas em 3D com câmera orbital arrastável.",
+    "params": 8,
+    "stage": "2d",
+    "file": "js/anim/canvas.js"
+  },
+  {
+    "id": "cherry-tree",
+    "title": "Cerejeira Procedural",
+    "category": "generativo",
+    "categoryLabel": "Generativo & Procedural",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "leve",
+    "tech": [
+      "Canvas 2D",
+      "Recursão",
+      "L-system simplificado",
+      "PRNG com semente"
+    ],
+    "summary": "Uma árvore inteira gerada por regras: ramificação recursiva, crescimento por níveis, vento que se acumula do tronco às pontas e pétalas à deriva. A semente decide cada árvore — a mesma semente sempre gera a mesma árvore.",
+    "params": 8,
+    "stage": "2d",
+    "file": "js/anim/canvas.js"
+  },
+  {
+    "id": "fireworks",
+    "title": "Fogos de Artifício",
+    "category": "particulas",
+    "categoryLabel": "Partículas & Física",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "moderado",
+    "tech": [
+      "Canvas 2D",
+      "Física de partículas",
+      "Object pooling"
+    ],
+    "summary": "Foguetes sobem, explodem no ápice e espalham milhares de faíscas com gravidade e arrasto do ar. Cinco formatos de explosão (esfera, anel, coração, salgueiro), cidade ao fundo e clique para lançar na direção do ponteiro.",
+    "params": 10,
+    "stage": "2d",
+    "file": "js/anim/canvas2.js"
+  },
+  {
+    "id": "nbody-gravity",
+    "title": "Gravidade Orbital",
+    "category": "particulas",
+    "categoryLabel": "Partículas & Física",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "moderado",
+    "tech": [
+      "Canvas 2D",
+      "Gravidade newtoniana",
+      "Problema restrito de N-corpos"
+    ],
+    "summary": "Até 16 mil estrelas de teste orbitando buracos negros que se atraem mutuamente: um disco, um sistema binário ou a colisão de duas galáxias. Segure o ponteiro para criar um poço gravitacional e puxar o disco.",
+    "params": 9,
+    "stage": "2d",
+    "file": "js/anim/canvas2.js"
+  },
+  {
+    "id": "constellation",
+    "title": "Rede de Constelação",
+    "category": "particulas",
+    "categoryLabel": "Partículas & Física",
+    "difficulty": 2,
+    "level": "Básico",
+    "perf": "leve",
+    "tech": [
+      "Canvas 2D",
+      "Spatial hashing",
+      "Grafos geométricos"
+    ],
+    "summary": "O clássico fundo \"plexus\" feito direito: partículas à deriva ligadas por linhas que ficam mais finas com a distância. O ponteiro atrai, repele ou só se conecta aos pontos vizinhos. Ótimo como fundo de herói.",
+    "params": 9,
+    "stage": "2d",
+    "file": "js/anim/canvas2.js"
+  },
+  {
+    "id": "spirograph",
+    "title": "Espirógrafo Harmônico",
+    "category": "generativo",
+    "categoryLabel": "Generativo & Procedural",
+    "difficulty": 2,
+    "level": "Básico",
+    "perf": "leve",
+    "tech": [
+      "Canvas 2D",
+      "Curvas paramétricas",
+      "Hipotrocoide e epitrocoide"
+    ],
+    "summary": "O brinquedo clássico recriado com as equações reais: uma engrenagem rolando por dentro ou por fora de outra, com a caneta em um ponto qualquer. Várias camadas respiram em fases diferentes e giram juntas, formando mandalas.",
+    "params": 11,
+    "stage": "2d",
+    "file": "js/anim/canvas2.js"
+  },
+  {
+    "id": "sand-fall",
+    "title": "Areia e Água",
+    "category": "particulas",
+    "categoryLabel": "Partículas & Física",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "moderado",
+    "tech": [
+      "Canvas 2D",
+      "Autômato celular",
+      "ImageData",
+      "Simulação de grãos"
+    ],
+    "summary": "Uma caixa de areia viva: pinte areia, água e pedra com o mouse. A areia empilha em ângulo de repouso, afunda na água e a água escorre e se nivela. Cada grão é uma célula com três regras.",
+    "params": 7,
+    "stage": "2d",
+    "file": "js/anim/canvas3.js"
+  },
+  {
+    "id": "game-of-life",
+    "title": "Jogo da Vida",
+    "category": "generativo",
+    "categoryLabel": "Generativo & Procedural",
+    "difficulty": 2,
+    "level": "Básico",
+    "perf": "leve",
+    "tech": [
+      "Canvas 2D",
+      "Autômato celular",
+      "Regras B/S",
+      "Toro"
+    ],
+    "summary": "O autômato de Conway com cores pela idade da célula e um rastro fantasma das que morreram. Troque a regra (HighLife, Sementes, Labirinto), pinte células com o mouse e veja a ordem emergir de três regras.",
+    "params": 9,
+    "stage": "2d",
+    "file": "js/anim/canvas3.js"
+  },
+  {
+    "id": "double-pendulum",
+    "title": "Pêndulo Duplo (Caos)",
+    "category": "particulas",
+    "categoryLabel": "Partículas & Física",
+    "difficulty": 4,
+    "level": "Avançado",
+    "perf": "leve",
+    "tech": [
+      "Canvas 2D",
+      "Mecânica Lagrangiana",
+      "Runge–Kutta 4",
+      "Sistemas caóticos"
+    ],
+    "summary": "Dezenas de pêndulos duplos largados quase do mesmo ponto: no começo andam juntos e, de repente, cada um segue um destino. É o efeito borboleta ao vivo, com rastros coloridos nas pontas.",
+    "params": 9,
+    "stage": "2d",
+    "file": "js/anim/canvas3.js"
+  },
+  {
+    "id": "fibonacci-sphere",
+    "title": "Esfera de Fibonacci",
+    "category": "3d",
+    "categoryLabel": "3D em tempo real",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "moderado",
+    "tech": [
+      "Canvas 2D",
+      "3D por projeção",
+      "Ruído de Perlin 3D",
+      "Ângulo áureo"
+    ],
+    "summary": "Milhares de pontos distribuídos uniformemente numa esfera pelo ângulo áureo, deformados por ruído 3D que respira e girados por uma câmera de órbita. 3D inteiro projetado à mão, sem WebGL.",
+    "params": 8,
+    "stage": "2d",
+    "file": "js/anim/canvas3.js"
+  },
+  {
+    "id": "magnetic-grid",
+    "title": "Grade Magnética",
+    "category": "ui",
+    "categoryLabel": "CSS & Interface",
+    "difficulty": 2,
+    "level": "Básico",
+    "perf": "leve",
+    "tech": [
+      "Canvas 2D",
+      "Molas amortecidas",
+      "Campos de força",
+      "Ondas de choque"
+    ],
+    "summary": "Uma grade de pontos que reage ao cursor como limalha de ferro num ímã: empurra, puxa ou faz girar, volta ao lugar com mola e, ao clicar, dispara uma onda de choque que atravessa tudo.",
+    "params": 10,
+    "stage": "2d",
+    "file": "js/anim/canvas3.js"
+  },
+  {
+    "id": "nebula-warp",
+    "title": "Nebulosa Fluida",
+    "category": "shaders",
+    "categoryLabel": "Shaders & GLSL",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "intenso",
+    "tech": [
+      "WebGL2",
+      "GLSL",
+      "fBm",
+      "Domain warping"
+    ],
+    "summary": "Gás cósmico procedural: ruído fractal (fBm) deformado por ele mesmo duas vezes — a técnica de domain warping — com campo de estrelas e uma lente gravitacional que segue o ponteiro.",
+    "params": 7,
+    "stage": "webgl",
+    "file": "js/anim/shaders.js"
+  },
+  {
+    "id": "julia-set",
+    "title": "Fractal de Julia",
+    "category": "shaders",
+    "categoryLabel": "Shaders & GLSL",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "intenso",
+    "tech": [
+      "WebGL2",
+      "GLSL",
+      "Números complexos",
+      "Smooth coloring"
+    ],
+    "summary": "O conjunto de Julia calculado por pixel na GPU, com coloração suave (sem faixas), brilho por orbit-trap e navegação: arraste para mover, ajuste o zoom e deixe a constante c percorrer o círculo mágico — ou controle-a com o ponteiro.",
+    "params": 6,
+    "stage": "webgl",
+    "file": "js/anim/shaders.js"
+  },
+  {
+    "id": "sdf-metaballs",
+    "title": "Metabolhas Raymarched",
+    "category": "shaders",
+    "categoryLabel": "Shaders & GLSL",
+    "difficulty": 5,
+    "level": "Especialista",
+    "perf": "intenso",
+    "tech": [
+      "WebGL2",
+      "GLSL",
+      "Ray marching",
+      "SDF"
+    ],
+    "summary": "Uma cena 3D inteira calculada num único fragment shader, sem malhas: esferas orgânicas fundidas por união suave, material iridescente, sombras suaves, oclusão ambiente e um piso com brilho. Arraste para orbitar a câmera.",
+    "params": 8,
+    "stage": "webgl",
+    "file": "js/anim/shaders.js"
+  },
+  {
+    "id": "reaction-diffusion",
+    "title": "Reação-Difusão",
+    "category": "shaders",
+    "categoryLabel": "Shaders & GLSL",
+    "difficulty": 5,
+    "level": "Especialista",
+    "perf": "intenso",
+    "tech": [
+      "WebGL2",
+      "GLSL",
+      "Framebuffers float",
+      "Ping-pong",
+      "Gray-Scott"
+    ],
+    "summary": "O modelo de Gray-Scott rodando 100% na GPU: dois químicos que reagem e se difundem geram corais, labirintos e células que se dividem. Pinte no canvas com o ponteiro para semear novos padrões.",
+    "params": 9,
+    "stage": "webgl",
+    "file": "js/anim/shaders.js"
+  },
+  {
+    "id": "fluid-sim",
+    "title": "Fluido Interativo",
+    "category": "shaders",
+    "categoryLabel": "Shaders & GLSL",
+    "difficulty": 5,
+    "level": "Especialista",
+    "perf": "intenso",
+    "tech": [
+      "WebGL2",
+      "Navier–Stokes",
+      "Ping-pong FBO",
+      "RGBA16F",
+      "Projeção de pressão"
+    ],
+    "summary": "Dinâmica de fluidos incompressível rodando inteira na GPU: velocidade, pressão e tinta vivem em texturas. Arraste para injetar tinta e força; sem tocar, três emissores desenham turbilhões sozinhos.",
+    "params": 11,
+    "stage": "webgl",
+    "file": "js/anim/shaders2.js"
+  },
+  {
+    "id": "black-hole",
+    "title": "Buraco Negro",
+    "category": "shaders",
+    "categoryLabel": "Shaders & GLSL",
+    "difficulty": 5,
+    "level": "Especialista",
+    "perf": "intenso",
+    "tech": [
+      "WebGL2",
+      "GLSL",
+      "Geodésicas",
+      "Relatividade geral",
+      "Ray tracing"
+    ],
+    "summary": "Cada pixel dispara um raio de luz que é curvado passo a passo pela gravidade de Schwarzschild. O resultado: sombra do horizonte, anel de fótons, o disco de acreção dobrado por cima e por baixo e o brilho Doppler do lado que se aproxima. Arraste para orbitar.",
+    "params": 11,
+    "stage": "webgl",
+    "file": "js/anim/shaders2.js"
+  },
+  {
+    "id": "aurora",
+    "title": "Aurora Boreal",
+    "category": "shaders",
+    "categoryLabel": "Shaders & GLSL",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "moderado",
+    "tech": [
+      "WebGL2",
+      "GLSL",
+      "Volumetria em camadas",
+      "Reflexo em água"
+    ],
+    "summary": "Cortinas de luz verde e violeta sobre um lago calmo, desenhadas por um shader original: dezenas de camadas de altura soma­das ao longo do raio de visão, montanhas em silhueta e o céu refletido na água com ondulação suave.",
+    "params": 8,
+    "stage": "webgl",
+    "file": "js/anim/shaders2.js"
+  },
+  {
+    "id": "truchet-tiles",
+    "title": "Azulejos de Truchet",
+    "category": "shaders",
+    "categoryLabel": "Shaders & GLSL",
+    "difficulty": 2,
+    "level": "Básico",
+    "perf": "leve",
+    "tech": [
+      "WebGL2",
+      "GLSL",
+      "Grade procedural",
+      "Distância assinada",
+      "fwidth"
+    ],
+    "summary": "Uma grade de tiles com dois arcos cada, que giram 90° em momentos diferentes e reconectam o desenho em tempo real. Camadas em escalas distintas, listras concêntricas e brilho neon; o ponteiro acelera os tiles ao redor.",
+    "params": 9,
+    "stage": "webgl",
+    "file": "js/anim/shaders2.js"
+  },
+  {
+    "id": "wave-lake",
+    "title": "Lago de Ondas",
+    "category": "shaders",
+    "categoryLabel": "Shaders & GLSL",
+    "difficulty": 4,
+    "level": "Avançado",
+    "perf": "moderado",
+    "tech": [
+      "WebGL2",
+      "Equação de onda",
+      "Ping-pong FBO",
+      "RGBA32F",
+      "Refração"
+    ],
+    "summary": "Uma equação de onda 2D resolvida a cada quadro na GPU: toque para soltar gotas, deixe chover ou arraste para criar marolas. A superfície refrata um fundo de azulejos, reflete o céu e concentra luz em cáusticas.",
+    "params": 11,
+    "stage": "webgl",
+    "file": "js/anim/shaders2.js"
+  },
+  {
+    "id": "voronoi-glow",
+    "title": "Células de Voronoi",
+    "category": "shaders",
+    "categoryLabel": "Shaders & GLSL",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "leve",
+    "tech": [
+      "WebGL2",
+      "GLSL",
+      "Ruído celular (Worley)",
+      "Distância de borda"
+    ],
+    "summary": "Pontos em movimento dividem a tela em células de Voronoi, com bordas de neon, cor própria por célula e brilho interno. O mouse vira mais uma semente e as células ao redor se rearranjam em volta dele.",
+    "params": 9,
+    "stage": "webgl",
+    "file": "js/anim/shaders3.js"
+  },
+  {
+    "id": "gpu-galaxy",
+    "title": "Galáxia na GPU",
+    "category": "3d",
+    "categoryLabel": "3D em tempo real",
+    "difficulty": 4,
+    "level": "Avançado",
+    "perf": "intenso",
+    "tech": [
+      "WebGL2",
+      "GLSL",
+      "Vertex shader",
+      "gl.POINTS",
+      "Blending aditivo"
+    ],
+    "summary": "Até 400 mil estrelas geradas inteiramente no vertex shader — sem enviar um único vértice da CPU. Braços espirais, rotação diferencial (o centro gira mais rápido) e brilho aditivo. Arraste para orbitar.",
+    "params": 13,
+    "stage": "webgl",
+    "file": "js/anim/three-d.js"
+  },
+  {
+    "id": "iridescent-knot",
+    "title": "Nó Toroidal Iridescente",
+    "category": "3d",
+    "categoryLabel": "3D em tempo real",
+    "difficulty": 4,
+    "level": "Avançado",
+    "perf": "moderado",
+    "tech": [
+      "WebGL2",
+      "GLSL",
+      "Geometria paramétrica",
+      "Fresnel",
+      "Iridescência"
+    ],
+    "summary": "Uma malha 3D gerada por código: um nó toroidal (p,q) varrido por um tubo com quadro de referência, sombreado com Fresnel, reflexo de estúdio e filme fino iridescente. Mude p e q para criar novos nós; a luz segue o ponteiro.",
+    "params": 10,
+    "stage": "webgl",
+    "file": "js/anim/three-d.js"
+  },
+  {
+    "id": "synth-terrain",
+    "title": "Terreno Synthwave",
+    "category": "3d",
+    "categoryLabel": "3D em tempo real",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "moderado",
+    "tech": [
+      "WebGL2",
+      "GLSL",
+      "Vertex displacement",
+      "gl_VertexID",
+      "fwidth"
+    ],
+    "summary": "A estrada infinita dos anos 80: uma malha de 30 mil triângulos deslocada no vertex shader por ruído, linhas de grade antialiasadas por derivadas, um sol listrado e neblina de horizonte. O ponteiro guia a câmera.",
+    "params": 10,
+    "stage": "webgl",
+    "file": "js/anim/three-d2.js"
+  },
+  {
+    "id": "instanced-grid",
+    "title": "Grade de Cubos Instanciados",
+    "category": "3d",
+    "categoryLabel": "3D em tempo real",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "moderado",
+    "tech": [
+      "WebGL2",
+      "drawArraysInstanced",
+      "gl_InstanceID",
+      "Iluminação difusa"
+    ],
+    "summary": "Até 20 mil cubos desenhados em uma única chamada de draw: o shader decide posição, altura e cor de cada um pelo gl_InstanceID. Quatro campos (ondas, ruído, espiral, equalizador) e um raio que segue o ponteiro no plano.",
+    "params": 10,
+    "stage": "webgl",
+    "file": "js/anim/three-d2.js"
+  },
+  {
+    "id": "liquid-orb",
+    "title": "Esfera de Mercúrio",
+    "category": "3d",
+    "categoryLabel": "3D em tempo real",
+    "difficulty": 4,
+    "level": "Avançado",
+    "perf": "moderado",
+    "tech": [
+      "WebGL2",
+      "GLSL",
+      "Displacement",
+      "Normais por diferenças finitas",
+      "Env map procedural"
+    ],
+    "summary": "Uma gota de metal líquido: uma esfera deformada por ruído 3D no vertex shader, com normais recalculadas por diferenças finitas e refletindo um estúdio de luz criado em código. O ponteiro puxa a superfície como se ela fosse elástica.",
+    "params": 10,
+    "stage": "webgl",
+    "file": "js/anim/three-d2.js"
+  },
+  {
+    "id": "holo-card",
+    "title": "Cartão Holográfico",
+    "category": "ui",
+    "categoryLabel": "CSS & Interface",
+    "difficulty": 2,
+    "level": "Básico",
+    "perf": "leve",
+    "tech": [
+      "CSS 3D",
+      "mix-blend-mode",
+      "Variáveis CSS",
+      "Mola amortecida"
+    ],
+    "summary": "Um cartão colecionável que inclina em 3D, reflete luz e exibe um foil arco-íris que desliza conforme o ponteiro — tudo com CSS (gradientes e blend modes) e uma mola amortecida em JS.",
+    "params": 7,
+    "stage": "dom",
+    "file": "js/anim/ui.js"
+  },
+  {
+    "id": "scroll-scene",
+    "title": "Cena Guiada por Scroll",
+    "category": "ui",
+    "categoryLabel": "CSS & Interface",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "leve",
+    "tech": [
+      "Scroll-driven",
+      "Position: sticky",
+      "Mini timeline engine",
+      "Easing"
+    ],
+    "summary": "Um mini ScrollTrigger escrito do zero: a cena fica fixada (pin) enquanto o scroll controla uma linha do tempo com keyframes — céu que escurece, sol e lua em arco, montanhas em parallax e capítulos que surgem. Role dentro do palco!",
+    "params": 6,
+    "stage": "dom",
+    "file": "js/anim/ui.js"
+  },
+  {
+    "id": "kinetic-type",
+    "title": "Tipografia Cinética",
+    "category": "ui",
+    "categoryLabel": "CSS & Interface",
+    "difficulty": 2,
+    "level": "Básico",
+    "perf": "leve",
+    "tech": [
+      "DOM",
+      "Transforms 2D/3D",
+      "Per-letter animation",
+      "requestAnimationFrame"
+    ],
+    "summary": "Quatro motores de animação de texto sobre as mesmas letras: onda senoidal, campo magnético que reage ao ponteiro, decodificação estilo \"hacker\" e flip 3D escalonado. Digite seu próprio texto.",
+    "params": 7,
+    "stage": "dom",
+    "file": "js/anim/ui.js"
+  },
+  {
+    "id": "css-loaders",
+    "title": "Coleção de Loaders CSS",
+    "category": "ui",
+    "categoryLabel": "CSS & Interface",
+    "difficulty": 1,
+    "level": "Iniciante",
+    "perf": "leve",
+    "tech": [
+      "CSS puro",
+      "@keyframes",
+      "conic-gradient",
+      "mask",
+      "color-mix()"
+    ],
+    "summary": "Doze indicadores de carregamento feitos só com CSS — sem imagens, sem JavaScript na animação. Ajuste cor, tamanho e velocidade; clique em qualquer um para copiar o HTML + CSS pronto para colar no seu projeto.",
+    "params": 5,
+    "stage": "dom",
+    "file": "js/anim/ui2.js"
+  },
+  {
+    "id": "spotlight-cards",
+    "title": "Cartões com Holofote",
+    "category": "ui",
+    "categoryLabel": "CSS & Interface",
+    "difficulty": 2,
+    "level": "Básico",
+    "perf": "leve",
+    "tech": [
+      "CSS Variables",
+      "radial-gradient",
+      "mask-composite",
+      "Pointer events"
+    ],
+    "summary": "Uma luz única atravessa a grade inteira: cada cartão recebe a posição do ponteiro em coordenadas locais e revela um brilho interno e uma borda iluminada — o efeito dos sites de produto modernos, só com variáveis CSS.",
+    "params": 7,
+    "stage": "dom",
+    "file": "js/anim/ui2.js"
+  },
+  {
+    "id": "svg-blob",
+    "title": "Blob SVG Elástico",
+    "category": "ui",
+    "categoryLabel": "CSS & Interface",
+    "difficulty": 3,
+    "level": "Intermediário",
+    "perf": "leve",
+    "tech": [
+      "SVG",
+      "Catmull-Rom → Bézier",
+      "Molas",
+      "mix-blend-mode",
+      "filter: blur"
+    ],
+    "summary": "Camadas de blobs SVG cujos pontos de controle são molas amortecidas: respiram com ruído senoidal e fogem do ponteiro como gelatina. A curva suave passa por todos os pontos graças à conversão Catmull-Rom → Bézier.",
+    "params": 10,
+    "stage": "dom",
+    "file": "js/anim/ui2.js"
+  }
+]
