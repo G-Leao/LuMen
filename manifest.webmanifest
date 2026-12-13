@@ -1,0 +1,22 @@
+{
+  "name": "Lumen Lab",
+  "short_name": "Lumen",
+  "description": "Laboratório de animações web interativas: shaders, física, partículas e 3D.",
+  "lang": "pt-BR",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#07080c",
+  "theme_color": "#07080c",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Estúdio", "url": "./index.html#studio" },
+    { "name": "Favoritos", "url": "./index.html#favorites" },
+    { "name": "Playground", "url": "./index.html#playground" }
+  ]
+}

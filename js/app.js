@@ -662,3 +662,8 @@
   window.addEventListener('pagehide', () => { if (current) current.destroy(); });
   render();
 })();
+
+/* PWA: offline depois da primeira visita (só em http/https; em file:// não se aplica) */
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
+}

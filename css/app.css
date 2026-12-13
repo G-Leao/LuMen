@@ -601,3 +601,18 @@ button.st-h { background: none; border: 0; padding: 0; color: inherit; font: inh
   .st-text { height: 44px; }
   .st-card-actions .btn { height: 42px; }
 }
+
+
+/* ===== v4 · mobile · entrega 5: PWA e desempenho ===== */
+html { overscroll-behavior-y: none; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100vh; min-height: 100dvh; }
+.stage-frame, .stage-host, .stage-host canvas { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+@media (display-mode: standalone) {
+  .nav { padding-top: env(safe-area-inset-top, 0px); }
+  .foot { display: none; }
+}
+@media (max-width: 720px) {
+  .hero { min-height: auto; padding-block: 36px 28px; }
+  .hero h1 { font-size: clamp(2.3rem, 11vw, 3.2rem); }
+  .card { content-visibility: auto; contain-intrinsic-size: auto 380px; }
+}

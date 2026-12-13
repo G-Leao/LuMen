@@ -232,7 +232,10 @@ function __lumenCore() {
     function measure() {
       const r = host.getBoundingClientRect();
       stage.w = Math.max(1, r.width); stage.h = Math.max(1, r.height);
-      stage.dpr = Math.min(window.devicePixelRatio || 1, o.maxDpr) * stage.quality;
+      /* celulares: teto de 1.5x (e 1x com economia de dados ou pouca memória) — mesma nitidez percebida, bem menos pixels */
+      const nav = navigator, lite = !!(nav.connection && nav.connection.saveData) || (nav.deviceMemory && nav.deviceMemory <= 2);
+      const cap = lite ? 1 : (window.matchMedia && matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820 ? 1.5 : o.maxDpr);
+      stage.dpr = Math.min(window.devicePixelRatio || 1, o.maxDpr, cap) * stage.quality;
       if (stage.canvas) {
         stage.pw = Math.max(1, Math.floor(stage.w * stage.dpr));
         stage.ph = Math.max(1, Math.floor(stage.h * stage.dpr));
