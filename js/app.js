@@ -202,7 +202,7 @@
     const totalLines = A.reduce((n, d) => n + d.run.toString().split('\n').length, 0);
     const heroBg = h('div', { class: 'hero-bg', 'aria-hidden': 'true' });
 
-    const search = h('input', { id: 'q', type: 'search', placeholder: 'Buscar por nome, técnica ou tag…', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Buscar animações' });
+    const search = h('input', { id: 'q', type: 'search', placeholder: 'Buscar animação ou tag…', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Buscar animações' });
     search.value = state.q;
     const countEl = h('span', { class: 'count', 'aria-live': 'polite' });
     const clearBtn = h('button', { class: 'linkbtn', type: 'button', hidden: true, onclick: () => { Object.assign(state, { q: '', cat: 'all', level: 'all', fam: 'all' }); search.value = ''; syncUI(); renderGrid(); } }, 'Limpar filtros');
@@ -225,9 +225,17 @@
     const famSel = sel('f-fam', 'Tecnologia', [['all', 'Todas as tecnologias'], ['2d', 'Canvas 2D'], ['webgl', 'WebGL2 / GLSL'], ['dom', 'CSS / DOM']], 'fam');
     const sortSel = sel('f-sort', 'Ordenar', [['featured', 'Ordem de destaque'], ['asc', 'Mais simples primeiro'], ['desc', 'Mais avançadas primeiro'], ['az', 'A–Z']], 'sort');
 
+    /* mobile: selects ficam num painel recolhível, com contador de filtros ativos */
+    const filterBtn = h('button', { class: 'filter-btn', type: 'button', 'aria-expanded': 'false', 'aria-controls': 'selects', 'aria-label': 'Filtros', onclick: () => {
+      const open = document.getElementById('selects').classList.toggle('open');
+      filterBtn.setAttribute('aria-expanded', open ? 'true' : 'false'); U.haptic(6);
+    } }, h('span', { html: icon('sliders', 18) }), h('i', { class: 'fcount', hidden: true }));
     function syncUI() {
+      const n = (state.level !== 'all') + (state.fam !== 'all') + (state.sort !== 'featured');
+      const fc = filterBtn.querySelector('.fcount'); fc.textContent = n; fc.hidden = !n;
       chipEls.forEach((b) => b.setAttribute('aria-pressed', b.dataset.k === state.cat ? 'true' : 'false'));
       levelSel.value = state.level; famSel.value = state.fam; sortSel.value = state.sort;
+      const on = chipEls.find((b) => b.dataset.k === state.cat); if (on && on.scrollIntoView && catChips.scrollWidth > catChips.clientWidth) catChips.scrollTo({ left: on.offsetLeft - 16, behavior: 'smooth' });
     }
     function filtered() {
       const terms = norm(state.q).split(/\s+/).filter(Boolean);
@@ -298,9 +306,11 @@
     const el = h('div', { class: 'home' }, hero,
       h('section', { id: 'catalog', class: 'wrap catalog' },
         h('div', { class: 'toolbar' },
-          h('label', { class: 'search', for: 'q' }, h('span', { html: icon('search', 18) }), search, h('kbd', { 'aria-hidden': 'true' }, '/')),
+          h('div', { class: 'search-row' },
+            h('label', { class: 'search', for: 'q' }, h('span', { html: icon('search', 18) }), search, h('kbd', { 'aria-hidden': 'true' }, '/')),
+            filterBtn),
           catChips,
-          h('div', { class: 'selects' }, levelSel, famSel, sortSel)),
+          h('div', { class: 'selects', id: 'selects' }, levelSel, famSel, sortSel)),
         h('div', { class: 'resultbar' }, countEl, clearBtn),
         grid));
 

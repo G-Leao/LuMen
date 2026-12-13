@@ -505,3 +505,29 @@ a, button, select, summary, label, [role="tab"] { touch-action: manipulation; }
   .card:hover::before { opacity: 0; }
   .shape-btn:hover { transform: none; }
 }
+
+
+/* ===== v4 · mobile · entrega 2: catálogo ===== */
+.search-row { display: flex; gap: 10px; align-items: center; }
+.search-row .search { flex: 1; min-width: 0; }
+.filter-btn { display: none; }
+@media (max-width: 720px) {
+  .catalog { padding-block: 20px 48px; }
+  .toolbar { position: sticky; top: var(--nav-h); z-index: 20; gap: 10px; margin-inline: calc(var(--gutter, 16px) * -1); padding: 10px var(--gutter, 16px) 12px; background: rgba(9, 10, 16, 0.88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+  .search { height: 48px; border-radius: 12px; }
+  .search input { font-size: 16px; } /* evita o zoom automático do iOS */
+  .filter-btn { position: relative; display: grid; place-items: center; flex: none; width: 48px; height: 48px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line-2); color: var(--fg-2); }
+  .filter-btn[aria-expanded="true"] { border-color: var(--accent-line); color: var(--fg); background: var(--accent-soft); }
+  .fcount { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--accent); color: #0a0a12; font: 700 11px/18px var(--f-body); font-style: normal; text-align: center; }
+  .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter, 16px) * -1); padding-inline: var(--gutter, 16px); scrollbar-width: none; scroll-snap-type: x proximity; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chips .chip-btn { flex: none; scroll-snap-align: start; }
+  .selects { display: none; flex-direction: column; }
+  .selects.open { display: flex; animation: selIn .18s ease-out; }
+  .selects select { width: 100%; font-size: 16px; }
+  @keyframes selIn { from { opacity: 0; transform: translateY(-6px); } }
+  .resultbar { margin: 16px 0 12px; }
+  .grid { gap: 14px; }
+  .card { scroll-margin-top: calc(var(--nav-h) + 150px); }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: reduce) { .selects.open { animation: none; } }

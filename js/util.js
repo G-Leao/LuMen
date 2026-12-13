@@ -42,6 +42,7 @@ window.U = (function () {
     expand: ['M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'],
     shuffle: ['M4 7h3.500c4 0 5 10 9 10H20M4 17h3.500c1.300 0 2.200-1.200 3-2.600M13 9.500C13.800 8.200 14.700 7 16 7h4M17.500 4l3 3-3 3M17.500 14l3 3-3 3'],
     reset: ['M4 12a8 8 0 1 0 2.600-5.900M4 4.500V9h4.500'],
+    sliders: ['<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>'],
     search: ['<circle cx="11" cy="11" r="6.500"/><path d="M16 16l4.500 4.500"/>'],
     arrowL: ['M19 12H5m0 0l6-6m-6 6l6 6'],
     arrowR: ['M5 12h14m0 0l-6-6m6 6l-6 6'],
