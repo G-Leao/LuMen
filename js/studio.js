@@ -349,7 +349,7 @@ run(stage, P, CORE);
 
     const host = h('div', { class: 'stage-host' });
     const hud = h('div', { class: 'hud', 'aria-hidden': 'true' });
-    const hint = h('div', { class: 'stage-hint' }, 'Mova o mouse, clique para explodir');
+    const hint = h('div', { class: 'stage-hint' }, (matchMedia('(pointer: coarse)').matches ? 'Toque e arraste para explodir' : 'Mova o mouse, clique para explodir'));
     const msg = h('div', { class: 'stage-msg', hidden: true });
     const frame = h('div', { class: 'stage-frame st-frame' }, host, msg, hud, hint);
 
@@ -560,7 +560,15 @@ run(stage, P, CORE);
     }
 
     /* ---- painel lateral ---- */
-    const sec = (title, hint, ...kids) => h('section', { class: 'st-sec' }, h('div', { class: 'st-h' }, h('h3', {}, title), hint ? h('span', {}, hint) : null), ...kids);
+    const sec = (title, hint, ...kids) => {
+      /* no celular cada seção vira um acordeão (a CSS só aplica isso em telas pequenas) */
+      const closed = ['Cores', 'Movimento', 'Ajustes'].includes(title);
+      const head = h('button', { type: 'button', class: 'st-h', 'aria-expanded': closed ? 'false' : 'true', onclick: () => {
+        const c = s.classList.toggle('closed'); head.setAttribute('aria-expanded', c ? 'false' : 'true'); U.haptic(6);
+      } }, h('h3', {}, title), hint ? h('span', {}, hint) : null, h('i', { class: 'st-chev', 'aria-hidden': 'true' }));
+      const s = h('section', { class: 'st-sec' + (closed ? ' closed' : '') }, head, ...kids);
+      return s;
+    };
     const panel = h('aside', { class: 'd-panel st-panel', 'aria-label': 'Controles do Estúdio' },
       sec('Comece por um modelo', 'ou crie do zero', h('div', { class: 'chips st-tpl' }, tplBtns)),
       sec('Formas', 'escolha uma ou várias', h('div', { class: 'shape-grid' }, shapeBtns), textRow),
