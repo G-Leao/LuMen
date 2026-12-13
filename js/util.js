@@ -56,6 +56,9 @@ window.U = (function () {
     return `<svg class="ic${fill ? ' fill' : ''}" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
   }
 
+  /** vibração curta (só onde existe: Android/Chrome); nunca lança erro */
+  function haptic(ms = 10) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (_) { /* ignore */ } }
+
   /* ---------- storage (nunca quebra se o navegador bloquear) ---------- */
   const mem = {};
   const store = {
@@ -329,5 +332,5 @@ run(stage, params, CORE);
     };
   }
 
-  return { h, esc, icon, store, copy, download, toast, highlight, dedent, buildStandalone, buildImpl, createControls, inferParams, createEditor };
+  return { h, esc, icon, haptic, store, copy, download, toast, highlight, dedent, buildStandalone, buildImpl, createControls, inferParams, createEditor };
 })();

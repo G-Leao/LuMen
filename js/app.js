@@ -31,11 +31,11 @@
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    const c = document.getElementById('favCount');
-    if (c) { c.textContent = favs.size ? String(favs.size) : ''; c.hidden = !favs.size; }
+    document.querySelectorAll('[data-favcount]').forEach((c) => { c.textContent = favs.size ? String(favs.size) : ''; c.hidden = !favs.size; });
   }
   function toggleFav(id) {
     if (favs.has(id)) favs.delete(id); else favs.add(id);
+    U.haptic(favs.has(id) ? 14 : 8);
     store.set('favs', [...favs]);
     paintFavs();
     favHooks.forEach((fn) => fn(id));
@@ -470,7 +470,7 @@
     const setCopyLabel = (ok) => { copyBtn.innerHTML = icon(ok ? 'check' : 'copy', 15) + '<span>' + (ok ? 'Copiado' : 'Copiar código') + '</span>'; copyBtn.classList.toggle('ok', !!ok); };
     setCopyLabel(false);
     copyBtn.addEventListener('click', async () => {
-      const ok = await copy(currentText);
+      const ok = await copy(currentText); if (ok) U.haptic(12);
       if (ok) { setCopyLabel(true); toast('Código copiado'); setTimeout(() => setCopyLabel(false), 1800); } else toast('Não foi possível copiar. Selecione o texto manualmente.', 'bad');
     });
     const dlBtn = embedded ? null : h('button', { class: 'btn ghost sm', type: 'button', html: icon('download', 15) + '<span>Baixar</span>', onclick: () => {
@@ -605,7 +605,13 @@
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     document.body.dataset.route = r.name;
+    const titles = { home: 'Catálogo', favorites: 'Favoritos', studio: 'Estúdio', playground: 'Playground' };
+    const nt = document.getElementById('navTitle');
+    if (nt) { const d = r.name === 'anim' && LAB.get(r.id); nt.textContent = d ? d.title : (titles[r.name] || ''); }
   }
+  /* teclado virtual aberto: esconde a barra inferior para não cobrir o campo */
+  document.addEventListener('focusin', (e) => { if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'color' && e.target.type !== 'checkbox') document.body.classList.add('kbd-open'); });
+  document.addEventListener('focusout', () => document.body.classList.remove('kbd-open'));
   function render() {
     killHover();
     const r = parse();

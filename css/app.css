@@ -439,3 +439,69 @@ body::after { content: ""; position: fixed; inset: 0; z-index: 100; pointer-even
 .st-import { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
 .st-import[hidden] { display: none; }
 .st-import-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+
+/* ===== v4 · mobile · entrega 1: navegação inferior e alvos de toque ===== */
+.tabbar { display: none; }
+.nav-title { display: none; }
+html { -webkit-tap-highlight-color: transparent; }
+a, button, select, summary, label, [role="tab"] { touch-action: manipulation; }
+
+@media (max-width: 720px) {
+  :root { --nav-h: 52px; --tab-h: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  body { padding-bottom: var(--tab-h); }
+  .nav .links { display: none; }
+  .brand span { display: inline; font-size: 15px; letter-spacing: .2em; }
+  .nav-title { display: block; flex: 1; min-width: 0; text-align: right; color: var(--fg-3); font: 600 13px/1 var(--f-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tabbar {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; height: var(--tab-h);
+    padding: 6px max(6px, env(safe-area-inset-right, 0px)) calc(4px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
+    background: rgba(9, 10, 16, 0.9); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); border-top: 1px solid var(--line-2);
+  }
+  .tabbar a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 52px; border-radius: 14px; color: var(--fg-3); font: 600 11px/1 var(--f-body); transition: color .15s, background .15s, transform .12s; }
+  .tabbar a:active { transform: scale(.93); background: var(--surface-2); }
+  .tabbar a[aria-current="page"] { color: var(--fg); }
+  .tabbar a[aria-current="page"] svg { color: var(--accent); filter: drop-shadow(0 0 8px var(--accent-soft)); }
+  .tabbar a[aria-current="page"]::before { content: ""; position: absolute; top: -7px; left: 30%; right: 30%; height: 3px; border-radius: 0 0 3px 3px; background: var(--accent); }
+  .tabbar .badge { position: absolute; top: 4px; left: calc(50% + 6px); min-width: 16px; height: 16px; padding: 0 4px; font: 700 10px/16px var(--f-body); border-radius: 8px; font-style: normal; }
+  .toast { bottom: calc(var(--tab-h) + 14px); }
+  .foot { padding-bottom: 28px; }
+  .foot .wrap > span:last-child { display: none; }
+  body.kbd-open .tabbar { display: none; }
+  body.kbd-open { padding-bottom: 0; }
+}
+
+@media (pointer: coarse) {
+  .tbtn { width: 44px; height: 44px; border-radius: 12px; }
+  .toolbar2 { gap: 4px; }
+  .fav, .d-actions .fav { width: 44px; height: 44px; }
+  .chip-btn { height: 42px; padding: 0 16px; }
+  select { height: 46px; font-size: 15px; }
+  select.mini { height: 42px; }
+  .btn { height: 48px; }
+  .btn.sm { height: 42px; padding: 0 16px; }
+  .seg { height: 40px; padding: 0 16px; }
+  .tabs button { padding: 15px 18px; }
+  .pn a { width: 44px; height: 44px; }
+  .crumbs a { padding-block: 10px; }
+  .linkbtn { padding: 10px 0; }
+  .switch { width: 52px; height: 30px; border-radius: 15px; }
+  .switch i { width: 22px; height: 22px; top: 3px; left: 3px; }
+  .switch[aria-checked="true"] i { transform: translateX(22px); }
+  input[type="range"] { height: 36px; }
+  input[type="range"]::-webkit-slider-thumb { width: 26px; height: 26px; margin-top: -11px; }
+  input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; }
+  .ctl { gap: 6px; }
+  .controls { gap: 18px; }
+  .sw input[type="color"], .sw-add, .ctl input[type="color"] { width: 44px; height: 44px; }
+  .ctl input[type="color"] { height: 38px; }
+  .sw-x { display: grid; width: 22px; height: 22px; right: -6px; top: -6px; }
+  .pal { height: 36px; }
+  .btn:active, .tbtn:active, .chip-btn:active, .shape-btn:active, .fav:active, .seg:active, .pal:active { transform: scale(.94); }
+}
+@media (hover: none) {
+  .card:hover { transform: none; box-shadow: none; border-color: var(--line); }
+  .card:hover .thumb img { transform: none; }
+  .card:hover::before { opacity: 0; }
+  .shape-btn:hover { transform: none; }
+}
