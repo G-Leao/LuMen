@@ -550,6 +550,14 @@
         panels.code, panels.how, panels.tech),
       h('section', { class: 'wrap related' }, h('h2', {}, 'Continue explorando'), relGrid));
 
+    /* ---- gesto: deslizar no cabeçalho troca de animação (no palco o toque é da animação) ---- */
+    let sw = null;
+    head.addEventListener('touchstart', (e) => { const t = e.touches[0]; sw = e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null; }, { passive: true });
+    head.addEventListener('touchend', (e) => {
+      if (!sw) return; const t = e.changedTouches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y; sw = null;
+      if (Math.abs(dx) > 70 && Math.abs(dy) < 45) { U.haptic(10); location.hash = 'anim-' + (dx < 0 ? next : prev).id; }
+    }, { passive: true });
+
     /* ---- teclado ---- */
     function onKey(e) {
       if (e.metaKey || e.ctrlKey || e.altKey) return;
