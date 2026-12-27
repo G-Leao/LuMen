@@ -25,7 +25,7 @@
 
 ## 🔭 O que é
 
-LUMEN é uma **biblioteca viva de animações para quem faz front-end**. Cada item do catálogo é uma animação real, calculada e desenhada no seu navegador — não é GIF nem vídeo. Você pode:
+LUMEN é uma **biblioteca viva de animações para quem faz front-end**. Cada item do catálogo é uma animação real, calculada e desenhada no seu navegador, não é GIF nem vídeo. Você pode:
 
 1. **Ver** a animação rodando em tempo real, em tela cheia se quiser;
 2. **Mexer** em cada parâmetro (320 no total) com sliders, seletores e cores, e ver o efeito na hora;
@@ -34,7 +34,7 @@ LUMEN é uma **biblioteca viva de animações para quem faz front-end**. Cada it
 5. **Criar a sua própria** no Estúdio, sem escrever código;
 6. **Experimentar** no Playground, com editores de GLSL e de JavaScript que compilam enquanto você digita.
 
-Tudo em **HTML, CSS e JavaScript puros** — sem framework, sem bundler e sem CDN em tempo de execução (só as fontes do Google Fonts, com fallback de sistema quando offline). O código que você lê no navegador é o que roda.
+Tudo em **HTML, CSS e JavaScript puros**: sem framework, sem bundler e sem CDN em tempo de execução (só as fontes do Google Fonts, com fallback de sistema quando offline). O código que você lê no navegador é o que roda.
 
 <div align="center">
 <img src="docs/img/mosaico.jpg" alt="Mosaico com as 36 animações do catálogo" width="100%">
@@ -85,7 +85,7 @@ npm test               # robô de testes nas 36 animações
 ## 🧭 Tour do app
 
 ### Catálogo (`#home`)
-Busca por texto (atalho `/`), filtros por categoria, nível de dificuldade e família de técnica (Canvas 2D, WebGL2/GLSL, CSS/DOM) e ordenação (destaque, mais simples, mais avançadas, A–Z). Os cartões mostram uma prévia real capturada do próprio app; ao passar o mouse, a animação ganha vida — só uma por vez.
+Busca por texto (atalho `/`), filtros por categoria, nível de dificuldade e família de técnica (Canvas 2D, WebGL2/GLSL, CSS/DOM) e ordenação (destaque, mais simples, mais avançadas, A a Z). Os cartões mostram uma prévia real capturada do próprio app; ao passar o mouse, a animação ganha vida, só uma por vez.
 
 ### Página de cada animação (`#anim-<id>`)
 Palco grande com barra de ferramentas (pausar, velocidade, qualidade, captura de imagem, tela cheia, favoritar), painel de controles ao vivo, HUD com FPS/resolução, selo de custo (**Leve / Moderado / Intenso (GPU)**) e abas **Código**, **Como funciona** e **Tecnologia**, além de animações relacionadas. No celular, deslizar para o lado troca de animação.
@@ -97,7 +97,7 @@ Realce de sintaxe (JS, GLSL embutido e HTML) e três saídas: a **implementaçã
 Edite GLSL ou JavaScript e veja o resultado a cada tecla. Comentários `// @range min max padrão` viram sliders automaticamente, e dá para carregar o código de qualquer animação do catálogo como ponto de partida.
 
 ### Favoritos e atalhos (`#favorites`)
-Favoritos e a coleção do Estúdio ficam salvos no navegador (`localStorage`, com fallback em memória se ele estiver bloqueado) — limpar os dados do site os apaga; para guardar uma criação, copie a **Receita (JSON)**.
+Favoritos e a coleção do Estúdio ficam salvos no navegador (`localStorage`, com fallback em memória se ele estiver bloqueado), limpar os dados do site os apaga; para guardar uma criação, copie a **Receita (JSON)**.
 
 | Tecla | Ação |
 |---|---|
@@ -109,7 +109,7 @@ Favoritos e a coleção do Estúdio ficam salvos no navegador (`localStorage`, c
 
 ## 🎨 Estúdio: crie a sua animação (`#studio`)
 
-O Estúdio monta a sua animação **sem escrever código** — e, se quiser, você leva o código embora. No celular, a prévia fica fixa e os controles viram acordeões.
+O Estúdio monta a sua animação **sem escrever código**: e, se quiser, você leva o código embora. No celular, a prévia fica fixa e os controles viram acordeões.
 
 | Bloco | Opções |
 |---|---|
@@ -121,11 +121,11 @@ O Estúdio monta a sua animação **sem escrever código** — e, se quiser, voc
 
 Além disso: **10 modelos prontos**, botão **Surpreenda-me** (receita aleatória), captura de imagem, tela cheia e **coleção** com até 12 criações guardadas no navegador.
 
-O código da criação se reescreve conforme você mexe, em três formatos: **Implementação** (função `run()` + parâmetros), **HTML standalone** (página completa) e **Receita (JSON)** — só os parâmetros, para compartilhar e importar de volta em **Importar receita**.
+O código da criação se reescreve conforme você mexe, em três formatos: **Implementação** (função `run()` + parâmetros), **HTML standalone** (página completa) e **Receita (JSON)**: só os parâmetros, para compartilhar e importar de volta em **Importar receita**.
 
 ## 📚 Catálogo
 
-**36 animações · 5 categorias · 320 parâmetros ajustáveis ao vivo.** A lista detalhada, com resumo, nível, custo e técnicas de cada animação, é gerada dos metadados reais em [`docs/CATALOGO.md`](docs/CATALOGO.md) (e em JSON, em [`docs/catalogo.json`](docs/catalogo.json)) — não edite à mão; rode `npm run docs`.
+**36 animações · 5 categorias · 320 parâmetros ajustáveis ao vivo.** A lista detalhada, com resumo, nível, custo e técnicas de cada animação, é gerada dos metadados reais em [`docs/CATALOGO.md`](docs/CATALOGO.md) (e em JSON, em [`docs/catalogo.json`](docs/catalogo.json)), não edite à mão; rode `npm run docs`.
 
 | Categoria | Qtd. | Exemplos |
 |---|---:|---|
@@ -137,7 +137,7 @@ O código da criação se reescreve conforme você mexe, em três formatos: **Im
 
 ## 🏗 Arquitetura
 
-JavaScript clássico com scripts carregados em ordem pelo `index.html` — sem módulos nem build para rodar:
+JavaScript clássico com scripts carregados em ordem pelo `index.html`, sem módulos nem build para rodar:
 
 ```
 .
@@ -164,12 +164,12 @@ JavaScript clássico com scripts carregados em ordem pelo `index.html` — sem m
 - **Roteador por hash** (`#home`, `#anim-<id>`, `#favorites`, `#studio`, `#playground`); cada tela devolve `{ el, mount, destroy }` e `destroy()` libera loops, observadores e contextos WebGL. Quando suportado, a troca de tela usa a **View Transitions API**.
 - **Contrato de uma animação:** cada arquivo em `js/anim/` chama `LAB.register({ id, title, category, params, run(stage, P, CORE), … })`; os `params` viram o painel de controles ao vivo e alimentam o catálogo gerado.
 - **Prévias:** cada cartão mostra uma imagem real da animação, gerada por um stage pausado fora da tela e guardada em cache; só a animação sob o mouse fica ao vivo.
-- **Por que sem Three.js/GSAP?** O desafio é mostrar as técnicas por baixo — matrizes, câmera, shaders, integração numérica. O núcleo (`core.js`) tem ~360 linhas.
+- **Por que sem Three.js/GSAP?** O desafio é mostrar as técnicas por baixo, matrizes, câmera, shaders, integração numérica. O núcleo (`core.js`) tem ~360 linhas.
 
 ### Como adicionar uma animação
 
 1. Crie a definição com `LAB.register({...})` em um arquivo de `js/anim/` (ou um novo, incluído no `index.html` e no `sw.js`).
-2. Descreva `params` — eles viram os controles automaticamente.
+2. Descreva `params`, eles viram os controles automaticamente.
 3. Rode `npm test` (percorre todas as animações registradas).
 4. Atualize a documentação: `npm run build && npm run docs`.
 
@@ -177,9 +177,9 @@ JavaScript clássico com scripts carregados em ordem pelo `index.html` — sem m
 
 `npm run build` (`tools/build.js`) embute CSS e JS do `index.html` e gera:
 
-- `dist/lumen.html` — app inteiro em um arquivo, abre offline com duplo clique;
-- `dist/artifact.html` — fragmento pronto para publicar;
-- `dist/artifact-multi.html` — versão com arquivos separados.
+- `dist/lumen.html`, app inteiro em um arquivo, abre offline com duplo clique;
+- `dist/artifact.html`, fragmento pronto para publicar;
+- `dist/artifact-multi.html`, versão com arquivos separados.
 
 ## 🧪 Testes
 
@@ -197,7 +197,7 @@ JavaScript clássico com scripts carregados em ordem pelo `index.html` — sem m
 
 ## 🙏 Créditos e referências
 
-Os algoritmos têm origem em trabalhos públicos; as implementações aqui são originais. Entre eles: ruído de Perlin (SIGGRAPH 2002), boids de Craig Reynolds (1987), integração de Verlet, fluidos estáveis de Jos Stam (1999), reação-difusão de Gray–Scott, atratores de Lorenz/Aizawa/Thomas/Halvorsen, ruído celular de Worley e o Jogo da Vida de Conway. Tipografia: Instrument Sans, Syne e JetBrains Mono (Google Fonts, OFL), com fallbacks de sistema offline.
+Os algoritmos têm origem em trabalhos públicos; as implementações aqui são originais. Entre eles: ruído de Perlin (SIGGRAPH 2002), boids de Craig Reynolds (1987), integração de Verlet, fluidos estáveis de Jos Stam (1999), reação-difusão de Gray, Scott, atratores de Lorenz/Aizawa/Thomas/Halvorsen, ruído celular de Worley e o Jogo da Vida de Conway. Tipografia: Instrument Sans, Syne e JetBrains Mono (Google Fonts, OFL), com fallbacks de sistema offline.
 
 ## 📄 Licença
 
